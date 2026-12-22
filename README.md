@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/shashankpandya/claude-code-freellmapi?style=social)](https://github.com/shashankpandya/claude-code-freellmapi/stargazers)
 
-![Claude Code gateway architecture](docs/assets/diagrams/claude-code-gateway.png)
+![Claude Code + FreeLLMAPI overview: how it works, 4-step setup, common pitfalls](docs/assets/diagrams/claude-code-gateway.png)
 
 </div>
 

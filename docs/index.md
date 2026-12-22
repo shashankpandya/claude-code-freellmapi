@@ -12,6 +12,8 @@ hide:
 Claude Code --(Anthropic API)--> FreeLLMAPI :3001 --> free providers
 ```
 
+![Claude Code + FreeLLMAPI overview: how it works, 4-step setup, common pitfalls](assets/diagrams/claude-code-gateway.png)
+
 <div class="grid cards" markdown>
 
 - :material-rocket-launch: **[Quickstart](getting-started/quickstart.md)**

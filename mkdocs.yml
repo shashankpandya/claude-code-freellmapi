@@ -8,6 +8,7 @@ copyright: MIT License
 
 theme:
   name: material
+  custom_dir: overrides
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
