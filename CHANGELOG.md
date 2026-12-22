@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
 ### Added
 - Docs rewritten against upstream FreeLLMAPI: direct Claude Code connection (no LiteLLM required), correct install options, port 3001, unified `freellmapi-` key, model aliases, Windows security warnings.
 - Free models page with provider overview, selection criteria, tool-calling test and a community-tested table.
