@@ -24,7 +24,7 @@
 # - Parameter filtering rules (drop_params: true)
 
 # Update this path if your configuration file is in a different location
-$config_path = "litellm-config.yaml"
+$config_path = if (Test-Path "litellm-config.yaml") { "litellm-config.yaml" } else { "examples/litellm-config.yaml" }
 
 if (-not (Test-Path $config_path)) {
     Write-Host "ERROR: Configuration file not found: $config_path"

@@ -1,0 +1,31 @@
+name: Setup problem
+description: Something doesn't work while following the guide
+labels: [setup, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: "Run `scripts/doctor.ps1` (Windows) or `scripts/doctor.sh` (Linux/macOS) first and paste its output below. It pinpoints which hop is failing."
+  - type: textarea
+    id: doctor
+    attributes: { label: Doctor output, render: text }
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes: { label: OS, options: [Windows 11, Windows 10, macOS, Linux, WSL] }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Versions, description: "claude --version / litellm --version / FreeLLMAPI version" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: What you ran and what happened, description: "Redact API keys." }
+    validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: Checks
+      options:
+        - label: I searched TROUBLESHOOTING.md and existing issues
+          required: true
+        - label: I removed all API keys and tokens from what I pasted
+          required: true

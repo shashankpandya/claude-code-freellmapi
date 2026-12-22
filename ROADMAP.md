@@ -24,5 +24,5 @@ This repository is documentation-first and focused on helping users run Claude C
 ## Status
 
 - Version reference: see [VERSION_REFERENCE.md](VERSION_REFERENCE.md)
-- Link validation: see [LINK_VALIDATION_REPORT.md](LINK_VALIDATION_REPORT.md)
-- Publish audit: see [FINAL_PUBLISH_AUDIT.md](FINAL_PUBLISH_AUDIT.md)
+- Link validation: see [LINK_VALIDATION_REPORT.md](docs/archive/LINK_VALIDATION_REPORT.md)
+- Publish audit: see [FINAL_PUBLISH_AUDIT.md](docs/archive/FINAL_PUBLISH_AUDIT.md)

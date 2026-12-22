@@ -9,6 +9,24 @@ Run Claude Code using FreeLLMAPI + LiteLLM with Anthropic-compatible routing, mo
 [![GitHub Stars](https://img.shields.io/github/stars/shashankpandya/claude-code-freellmapi.svg)](https://github.com/shashankpandya/claude-code-freellmapi/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/shashankpandya/claude-code-freellmapi.svg)](https://github.com/shashankpandya/claude-code-freellmapi/network)
 
+## Pick your path
+
+| I want to... | Go to |
+|---|---|
+| Get running in ~10 minutes | [QUICKSTART.md](QUICKSTART.md) |
+| Fix an error I'm seeing | [COMMON_ERRORS.md](COMMON_ERRORS.md) / [TROUBLESHOOTING.md](TROUBLESHOOTING.md) |
+| Find out which part of the chain is broken | run `scripts/doctor.ps1` (Windows) or `scripts/doctor.sh` (Linux/macOS) |
+| Copy a working LiteLLM config | [examples/litellm-config.yaml](examples/litellm-config.yaml) |
+| Choose which models map to Opus/Sonnet/Haiku | [MODEL_ROUTING.md](MODEL_ROUTING.md) |
+| Set up on Linux or macOS | [docs/linux-setup.md](docs/linux-setup.md) / [docs/macos-setup.md](docs/macos-setup.md) |
+| Ask a question | [Discussions](https://github.com/shashankpandya/claude-code-freellmapi/discussions) |
+
+> This is a **setup guide and example repo**, not an installable package or a Claude "skill" zip.
+
+```text
+Claude Code --(Anthropic API)--> LiteLLM :4000 --(OpenAI API)--> FreeLLMAPI :8082 --> providers
+```
+
 ## Why This Repository Exists
 
 Claude Code expects Anthropic-style behavior and request semantics.

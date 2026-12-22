@@ -19,6 +19,7 @@
 # 2. LiteLLM: Starts on port 4000 (compatibility bridge)
 # 3. Claude Code: Launches with environment variables pointing to LiteLLM
 
+$ps = if (Get-Command pwsh -ErrorAction SilentlyContinue) { "pwsh" } else { "powershell" }  # Windows PowerShell 5.1 fallback
 Write-Host "" 
 Write-Host "================================================================" -ForegroundColor Cyan
 Write-Host "Claude Code Compatibility Bridge - Complete Startup" -ForegroundColor Cyan
@@ -35,7 +36,7 @@ Write-Host ""
 
 # Note: FreeLLMAPI should be started from its own directory
 # This assumes you're running from the project root and FreeLLMAPI is globally installed
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-freellmapi.ps1" -WindowStyle New
+Start-Process -FilePath $ps -ArgumentList "-File", ".\examples\start-freellmapi.ps1" -WindowStyle Normal
 
 Write-Host "Waiting 3 seconds for FreeLLMAPI to initialize..."
 Start-Sleep -Seconds 3
@@ -48,7 +49,7 @@ Write-Host "LiteLLM: Compatibility bridge (Anthropic format ↔ OpenAI format)"
 Write-Host "Expected endpoint: http://localhost:4000"
 Write-Host ""
 
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-litellm.ps1" -WindowStyle New
+Start-Process -FilePath $ps -ArgumentList "-File", ".\examples\start-litellm.ps1" -WindowStyle Normal
 
 Write-Host "Waiting 3 seconds for LiteLLM to initialize..."
 Start-Sleep -Seconds 3
@@ -61,7 +62,7 @@ Write-Host "Claude Code: User-facing application"
 Write-Host "Expected endpoint: http://127.0.0.1:4000 (via LiteLLM)"
 Write-Host ""
 
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-claude.ps1" -WindowStyle New
+Start-Process -FilePath $ps -ArgumentList "-File", ".\examples\start-claude.ps1" -WindowStyle Normal
 
 # ============================================================================
 # Startup Complete

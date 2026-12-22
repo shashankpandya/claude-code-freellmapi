@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / how do I...?
+    url: https://github.com/shashankpandya/claude-code-freellmapi/discussions
+    about: Ask in Discussions. Also check TROUBLESHOOTING.md and COMMON_ERRORS.md first.
