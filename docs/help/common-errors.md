@@ -10,7 +10,7 @@ Run `.\scripts\doctor.ps1` (or `./scripts/doctor.sh`) first. It usually points a
 
 | You see | Cause | Fix |
 |---|---|---|
-| Refuses to start; conflicting credential | `ANTHROPIC_API_KEY` is set **(upstream)** | Unset it and use `ANTHROPIC_AUTH_TOKEN` (the `freellmapi-...` key). |
+| Refuses to start, or the gateway never sees your key | `ANTHROPIC_API_KEY` is set **(upstream, and tested)** | Unset it and put the `freellmapi-...` key in `ANTHROPIC_AUTH_TOKEN`. [Why](faq.md#why-anthropic_auth_token-and-not-anthropic_api_key). |
 | Auto mode "isn't eligible" notice | Anthropic's server-side review can't run on other models **(upstream)** | Set `CLAUDE_CODE_AUTO_MODE_SERVER=0`. |
 | Still asks you to log in to Anthropic | `ANTHROPIC_BASE_URL` not set in *this* shell | Set it in the same terminal you run `claude` from. |
 

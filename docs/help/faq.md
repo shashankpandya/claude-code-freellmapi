@@ -8,6 +8,22 @@ description: Frequently asked questions about running Claude Code on free LLMs w
 
 The software is free (MIT). Model access uses the free tiers of providers like Google AI Studio, Groq and OpenRouter, which have rate limits and can change or end. See [Free models](../configuration/free-models.md). Local models (llama.cpp, LM Studio, vLLM, Ollama) can be added as a custom provider.
 
+## Why `ANTHROPIC_AUTH_TOKEN` and not `ANTHROPIC_API_KEY`?
+
+It is the same thing to you: the `freellmapi-…` value is your API key for this gateway. Only the variable name differs, and the name is **not** cosmetic, because Claude Code handles the two differently:
+
+- `ANTHROPIC_AUTH_TOKEN` is sent as a Bearer token to whatever `ANTHROPIC_BASE_URL` points at. This is what you want.
+- `ANTHROPIC_API_KEY` is treated as a first-party Anthropic credential. FreeLLMAPI's docs say Claude Code treats it as conflicting and refuses to start.
+
+We tested it (Claude Code 2.1.353, logged in with a Claude account, pointing at a local stub server that logs request headers):
+
+| Variable you set | What Claude Code actually sent to the gateway |
+|---|---|
+| `ANTHROPIC_AUTH_TOKEN=freellmapi-…` | `Authorization: Bearer freellmapi-…` (correct) |
+| `ANTHROPIC_API_KEY=freellmapi-…` | The **logged-in user's own Anthropic token**, not the gateway key |
+
+So with `ANTHROPIC_API_KEY`, a logged-in user can end up sending a real Anthropic credential to the gateway, and the gateway key is never used. Other setups may behave differently, but `ANTHROPIC_AUTH_TOKEN` was correct in every case. If you want the "API key" wording, the helper scripts in this repo read your key from `FREELLMAPI_API_KEY` and set `ANTHROPIC_AUTH_TOKEN` for you.
+
 ## Is it Claude?
 
 No. Claude model names are aliases. Whichever free-pool model you route to answers, so quality, speed and tool-calling reliability differ from Anthropic's Claude.

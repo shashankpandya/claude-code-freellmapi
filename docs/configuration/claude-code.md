@@ -30,8 +30,8 @@ description: Configure Claude Code to use FreeLLMAPI. Environment variables, npx
 | Variable | Why |
 |---|---|
 | `ANTHROPIC_BASE_URL` | The FreeLLMAPI **server root**. No `/v1`: Claude Code appends the Anthropic path itself. For the desktop app use `http://127.0.0.1:31415`. |
-| `ANTHROPIC_AUTH_TOKEN` | Your unified key, sent as a Bearer token. |
-| `ANTHROPIC_API_KEY` | **Do not set.** Claude Code treats it as a conflicting first-party credential and refuses to start. |
+| `ANTHROPIC_AUTH_TOKEN` | Your FreeLLMAPI API key (the unified `freellmapi-…` key), sent as a Bearer token to the gateway. |
+| `ANTHROPIC_API_KEY` | **Do not set.** Claude Code treats it as a first-party Anthropic credential. It conflicts, and in our test a logged-in user's own Anthropic token was sent instead of the gateway key. [Details](../help/faq.md#why-anthropic_auth_token-and-not-anthropic_api_key) |
 | `CLAUDE_CODE_AUTO_MODE_SERVER` | `0` makes Claude Code use its own classifier requests (served by the free pool) so auto mode works. Without it you may see an "isn't eligible" notice. Upstream notes Anthropic documents this variable as temporary. |
 
 ## Let the CLI do it

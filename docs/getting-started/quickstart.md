@@ -83,7 +83,7 @@ Open **http://localhost:3001** (**http://localhost:5173** if you used `npm run d
     ```
 
 !!! warning "Three details that trip people up"
-    - Use `ANTHROPIC_AUTH_TOKEN`, **not** `ANTHROPIC_API_KEY`. Claude Code refuses to start with a conflicting first-party credential.
+    - Your FreeLLMAPI API key goes in `ANTHROPIC_AUTH_TOKEN`, **not** `ANTHROPIC_API_KEY`. They are not interchangeable: [why](../help/faq.md#why-anthropic_auth_token-and-not-anthropic_api_key).
     - The base URL is the server root, with **no `/v1`**.
     - `CLAUDE_CODE_AUTO_MODE_SERVER=0` keeps Claude Code's auto mode working behind a non-Anthropic backend.
 
