@@ -1,28 +1,18 @@
 # Security Policy
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you discover a security vulnerability in this project, please report it by opening an issue on GitHub. Include as much detail as possible, such as steps to reproduce the vulnerability, expected behavior, and actual behavior.
+Please **do not open a public issue** for a security problem.
 
-## Security Guidelines
+Report it privately through GitHub: **Security tab → Report a vulnerability** on this repository.
+Include steps to reproduce, impact, and affected files. You will get a reply as soon as the maintainer can.
 
-1. **Never Commit Real API Keys:**
-   - Never commit real API keys or sensitive information to the repository. Use environment variables or configuration files to store sensitive information.
+## Scope
 
-2. **Use .env or Environment Variables:**
-   - Use `.env` files or environment variables to store sensitive information.
+This repository contains documentation and example scripts only. Relevant issues include example configs that leak secrets, insecure defaults in scripts, or docs that recommend unsafe practices (for example binding services to `0.0.0.0` without authentication).
 
-3. **Rotate Exposed Secrets Immediately:**
-   - If a secret is exposed, rotate it immediately.
+## Handling keys
 
-4. **Add .gitignore Requirements:**
-   - Ensure that `.env` files and other sensitive files are included in `.gitignore`.
-
-5. **What to Do If a Key Was Leaked:**
-   - If a key is leaked, rotate it immediately and update any affected systems.
-
-6. **Safe Sharing Practices for Sample Configs:**
-   - When sharing sample configurations, use placeholder values for sensitive information.
-
-7. **Warning Against Exposing Local Ports Publicly:**
-   - Do not expose local ports publicly. Use firewalls and other security measures to protect your system.
+- Never commit `.fcc_env`, `.env`, or API keys (they are in `.gitignore`).
+- Keep FreeLLMAPI and LiteLLM bound to `127.0.0.1` unless you add authentication.
+- Redact keys and tokens before pasting logs into issues.
