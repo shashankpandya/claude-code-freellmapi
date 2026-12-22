@@ -1,28 +1,22 @@
 # Roadmap
 
-This repository is documentation-first and focused on helping users run Claude Code through FreeLLMAPI and LiteLLM with a clear, reproducible setup.
+A documentation-first project: help people run Claude Code on free LLM providers reliably.
 
-## Current Priorities
+## Now
 
-- Keep the setup instructions aligned with the final verified scripts and config examples.
-- Preserve valid internal links across `docs/` and `examples/`.
-- Keep placeholder values explicit so no secret-like tokens or real credentials appear in examples.
-- Keep the docs-validation workflow lightweight and documentation-only.
+- Keep setup docs matching upstream FreeLLMAPI (checked against its docs on 2026-12-22).
+- Grow the community-tested model table: submit a [model report](https://github.com/shashankpandya/claude-code-freellmapi/issues/new?template=model_report.yml).
+- Keep the doctor script and CI honest: every example is parsed or built in CI.
 
-## Near-Term Work
+## Next
 
-- Re-run the documentation validation workflow after meaningful doc changes.
-- Verify the startup scripts whenever configuration examples change.
-- Keep the landing page concise so readers understand the repo immediately.
+- Verify extended thinking, prompt caching and other Anthropic-specific features against free backends, and document the results.
+- A tested "recommended setup" per use case (coding agent, light chat, fully local).
+- Short terminal recording of the doctor script and a first run.
 
-## Longer-Term Ideas
+## Later
 
-- Add a small compatibility matrix for the most common local setups.
-- Expand troubleshooting notes with more real-world failure modes.
-- Add a maintainer checklist for release-time documentation review.
+- Setup pages for other agents that FreeLLMAPI supports (Codex CLI, Aider, Cline, ...).
+- A tagged v1.0 once the community-tested table has several entries.
 
-## Status
-
-- Version reference: see [VERSION_REFERENCE.md](../concepts/version-reference.md)
-- Link validation: see [LINK_VALIDATION_REPORT.md](https://github.com/shashankpandya/claude-code-freellmapi/blob/main/docs/archive/LINK_VALIDATION_REPORT.md)
-- Publish audit: see [FINAL_PUBLISH_AUDIT.md](https://github.com/shashankpandya/claude-code-freellmapi/blob/main/docs/archive/FINAL_PUBLISH_AUDIT.md)
+Ideas welcome in [Discussions](https://github.com/shashankpandya/claude-code-freellmapi/discussions).

@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Docs rewritten against upstream FreeLLMAPI: direct Claude Code connection (no LiteLLM required), correct install options, port 3001, unified `freellmapi-` key, model aliases, Windows security warnings.
+- Free models page with provider overview, selection criteria, tool-calling test and a community-tested table.
 - Documentation site (MkDocs Material, searchable) published to GitHub Pages.
 - `scripts/doctor.ps1` / `scripts/doctor.sh` end-to-end health check.
 - `examples/start-*.sh` for macOS/Linux.
@@ -21,6 +23,9 @@ All notable changes to this project will be documented in this file.
 - `combined-startup.ps1` works without PowerShell 7.
 
 ### Removed
+- Content that described another project's setup (`fcc-server`, `.fcc_env`, port 8082) and unverified configuration references (`advanced`, `maintenance` internals).
+- Stale architecture infographic.
+- `test-prompts.ps1` simulated tests replaced with real `claude -p` runs.
 - Duplicate/stub docs (`guides/`, old root and `docs/` copies), empty `src/`, `public/`, `package.json`.
 
 ## [0.1.0] - 2026-06-02

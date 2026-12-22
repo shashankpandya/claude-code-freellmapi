@@ -1,4 +1,4 @@
-# Contributing to Claude Code with FreeLLMAPI + LiteLLM Compatibility Bridge
+# Contributing to Claude Code + FreeLLMAPI
 
 Thank you for considering contributing to our project! Here are the guidelines to help you get started.
 

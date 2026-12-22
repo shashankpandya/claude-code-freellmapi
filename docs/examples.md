@@ -1,72 +1,33 @@
-# Examples Guide
+---
+description: Ready-to-copy example scripts and config for running Claude Code on FreeLLMAPI, with and without LiteLLM.
+---
 
-This document provides examples of configurations and usage.
+# Examples
 
-## LiteLLM Configuration
+All files are in [`examples/`](https://github.com/shashankpandya/claude-code-freellmapi/tree/main/examples).
 
-```yaml
-litellm_settings:
-  drop_params: true
+| File | Purpose |
+|---|---|
+| `start-freellmapi.ps1` / `.sh` | Start FreeLLMAPI (Docker Compose, or `npm run dev` if no Docker). Set `FREELLMAPI_DIR` if not in `~/freellmapi`. |
+| `start-claude.ps1` / `.sh` | Launch Claude Code against FreeLLMAPI directly. `-LiteLLM` / `LITELLM=1` points it at LiteLLM instead. |
+| `start-litellm.ps1` / `.sh` | Optional LiteLLM proxy on :4000. |
+| `litellm-config.yaml` | Optional LiteLLM model aliases pointing at FreeLLMAPI. |
+| `combined-startup.ps1` | Windows: start everything, run the doctor, launch Claude Code. |
+| `test-prompts.ps1` | Run sample prompts non-interactively with `claude -p`. |
+| `sample-prompts.md`, `expected-output.md` | Prompts worth trying, and what good looks like. |
 
-model_list:
-  - model_name: claude-opus-4-8
-    litellm_params:
-      model: custom_openai/claude-opus-4-8
-  - model_name: claude-sonnet-4-0
-    litellm_params:
-      model: custom_openai/claude-sonnet-4-0
-  - model_name: claude-3-5-haiku
-    litellm_params:
-      model: custom_openai/claude-3-5-haiku
-
-general_settings:
-  master_key: YOUR_LITELLM_MASTER_KEY # Placeholder - replace with your actual key
-  custom_openai:
-    base_url: "http://localhost:8082"
-```
-
-## Startup Scripts
-
-### start-freellmapi.ps1
+## Direct, in four lines
 
 ```powershell
-# Start FreeLLMAPI server
-Start-Process -FilePath "fcc-server" -ArgumentList "--port 8082"
+$env:FREELLMAPI_API_KEY = "freellmapi-your-unified-key"
+.\examples\start-freellmapi.ps1
+.\scripts\doctor.ps1
+.\examples\start-claude.ps1
 ```
 
-### start-litellm.ps1
+## With LiteLLM
 
 ```powershell
-# Start LiteLLM server
-Start-Process -FilePath "litellm" -ArgumentList "--config litellm-config.yaml"
+$env:FREELLMAPI_API_KEY = "freellmapi-your-unified-key"
+.\examples\combined-startup.ps1 -LiteLLM
 ```
-
-### start-claude.ps1
-
-```powershell
-# Set environment variables (example placeholders)
-$env:ANTHROPIC_AUTH_TOKEN = "YOUR_ANTHROPIC_AUTH_TOKEN"
-$env:ANTHROPIC_BASE_URL = "http://127.0.0.1:4000"  # LiteLLM default endpoint
-
-# Start Claude Code (use the `claude` CLI or the provided script)
-# Recommended: run the helper script: .\examples\start-claude.ps1
-```
-
-### combined-startup.ps1
-
-```powershell
-# Start FreeLLMAPI server (run from FreeLLMAPI repo or use system install)
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-freellmapi.ps1"
-
-# Start LiteLLM server
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-litellm.ps1"
-
-# Set Claude environment variables (example placeholders)
-$env:ANTHROPIC_AUTH_TOKEN = "YOUR_ANTHROPIC_AUTH_TOKEN"
-$env:ANTHROPIC_BASE_URL = "http://127.0.0.1:4000"
-
-# Start Claude Code via helper script
-Start-Process -FilePath "pwsh" -ArgumentList "-File", ".\examples\start-claude.ps1"
-```
-
-For more details, see the [Examples Guide](examples.md).

@@ -1,6 +1,6 @@
 # Community Guide
 
-Welcome to the Claude Code with FreeLLMAPI + LiteLLM community!
+Welcome to the Claude Code + FreeLLMAPI community!
 
 ## Getting Help
 
@@ -14,7 +14,7 @@ If you need help with the project, you can:
 
 - **GitHub Issues**: For bug reports and feature requests
 - **GitHub Discussions**: For general questions and discussions
-- **Email**: For sensitive issues, contact the maintainers directly
+- **Private security reports**: use GitHub's "Report a vulnerability" on the Security tab
 
 ## Code of Conduct
 

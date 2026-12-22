@@ -4,63 +4,63 @@ This document provides a visual reference of a successful Claude Code + FreeLLMA
 
 ---
 
-## 1. Initial Setup and Environment
+## 1. Claude Code responding through the gateway
 
-These images show the initial terminal setup and the environment where the services are being initialized.
+Claude Code on Windows, launched from a start script, answering prompts with a free backend model.
 
 ![Setup Step 1](assets/screenshots/image-1780370626727.png)
-*Figure 1: Initial environment check and directory preparation.*
+*Figure 1: Claude Code launched from `start-claude.ps1` on Windows, answering `hello` and a React hooks prompt.*
 
 ![Setup Step 2](assets/screenshots/image-1780370775008.png)
-*Figure 2: Verifying prerequisites and cloning the necessary components.*
+*Figure 2: A long answer streamed back (a beginner roadmap for learning system design).*
 
 ---
 
-## 2. Service Initialization
+## 2. Tool use
 
-Starting the gateway services (FreeLLMAPI and LiteLLM) and confirming they are listening on the correct ports.
+Claude Code creating files through its tools. This is the part that depends most on the backend model.
 
 ![Service Start 1](assets/screenshots/image-1780370832288.png)
-*Figure 3: Initializing the FreeLLMAPI gateway.*
+*Figure 3: Claude Code using its file-creation tool (`Navbar.tsx`). Tool use works through the gateway.*
 
 ![Service Start 2](assets/screenshots/image-1780370858303.png)
-*Figure 4: Starting LiteLLM to act as the compatibility bridge.*
+*Figure 4: Claude Code writing multiple files for a React + Tailwind navbar task.*
 
 ---
 
-## 3. Configuration and Model Mapping
+## 3. Long reasoning, and FreeLLMAPI running
 
-Confirming that model mappings are correctly loaded and that the translation layer is active.
+A long comparison answer, and the FreeLLMAPI server started from source.
 
 ![Configuration 1](assets/screenshots/image-1780370901060.png)
-*Figure 5: Reviewing the LiteLLM configuration and model translations.*
+*Figure 5: A long reasoning answer (Next.js vs Remix vs Astro).*
 
 ![Configuration 2](assets/screenshots/image-1780370949173.png)
-*Figure 6: Verifying that backend models are recognized by FreeLLMAPI.*
+*Figure 6: FreeLLMAPI started with `npm run dev`: server on :3001, dashboard on :5173.*
 
 ---
 
-## 4. Claude Code Interaction
+## 4. LiteLLM (optional) and the dashboard
 
-Running Claude Code and observing the successful translation of requests through the bridge.
+The optional LiteLLM proxy with Claude-name aliases, and FreeLLMAPI's Keys page.
 
 ![Interaction 1](assets/screenshots/image-1780370985601.png)
-*Figure 7: First interaction with Claude Code pointing to the local bridge.*
+*Figure 7: The optional LiteLLM proxy on :4000 with the aliases `claude-opus-4-8`, `claude-sonnet-4-0`, `claude-3-5-haiku`.*
 
 ![Interaction 2](assets/screenshots/image-1780371048797.png)
-*Figure 8: Claude Code receiving responses translated from the OpenAI-compatible backend.*
+*Figure 8: The FreeLLMAPI dashboard Keys page: unified key, base URL and the provider list.*
 
 ---
 
-## 5. Validation and Success
+## 5. Analytics and the launch script
 
-Final validation checks showing that the end-to-end flow is functional and stable.
+Usage across providers after a week, and the script that starts the whole chain.
 
 ![Validation 1](assets/screenshots/image-1780371074807.png)
-*Figure 9: Running the validation suite to confirm connectivity and response quality.*
+*Figure 9: The FreeLLMAPI Analytics page after a week of use: requests spread across providers.*
 
 ![Validation 2](assets/screenshots/image-1780371407469.png)
-*Figure 10: Successful completion of complex tasks via the compatibility bridge.*
+*Figure 10: The author's start script: FreeLLMAPI, LiteLLM, then Claude Code with the unified key as the auth token.*
 
 ---
 

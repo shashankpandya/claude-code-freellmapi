@@ -1,34 +1,35 @@
-# LiteLLM proxy config for Claude Code -> LiteLLM (:4000) -> FreeLLMAPI (:8082)
+# OPTIONAL: LiteLLM in front of FreeLLMAPI (Claude Code -> LiteLLM :4000 -> FreeLLMAPI :3001).
+# You do NOT need this for the direct path (FreeLLMAPI serves /v1/messages itself).
+# Use it if you want LiteLLM's model aliasing, budgets, logging or fallbacks.
 #
-# Copy to ./litellm-config.yaml (or pass --config examples/litellm-config.yaml).
-# Set the key in your shell instead of writing it here:
-#   PowerShell:  $env:FREELLMAPI_API_KEY = "your-key"
-#   bash/zsh:    export FREELLMAPI_API_KEY="your-key"
+# FREELLMAPI_API_KEY = the unified key (freellmapi-...) from the FreeLLMAPI dashboard, Keys page.
+#   PowerShell:  $env:FREELLMAPI_API_KEY = "freellmapi-..."
+#   bash/zsh:    export FREELLMAPI_API_KEY="freellmapi-..."
 #
-# model_name   = the name Claude Code asks for (what the client sees)
-# litellm_params.model = "openai/<backend model id>"  (the "openai/" prefix tells
-#                        LiteLLM to speak OpenAI chat-completions to api_base)
+# model_name           = what Claude Code asks for
+# litellm_params.model = "openai/<id>": speak OpenAI chat-completions to api_base.
+#                        Use "auto" to let FreeLLMAPI's router choose, or a model id
+#                        listed in the FreeLLMAPI dashboard.
 
 model_list:
   - model_name: claude-opus-4-8
     litellm_params:
-      model: openai/gpt-4o
-      api_base: http://127.0.0.1:8082/v1
+      model: openai/auto
+      api_base: http://127.0.0.1:3001/v1
       api_key: os.environ/FREELLMAPI_API_KEY
 
   - model_name: claude-sonnet-4-0
     litellm_params:
-      model: openai/gpt-4o-mini
-      api_base: http://127.0.0.1:8082/v1
+      model: openai/auto
+      api_base: http://127.0.0.1:3001/v1
       api_key: os.environ/FREELLMAPI_API_KEY
 
   - model_name: claude-3-5-haiku
     litellm_params:
-      model: openai/gpt-4o-mini
-      api_base: http://127.0.0.1:8082/v1
+      model: openai/auto
+      api_base: http://127.0.0.1:3001/v1
       api_key: os.environ/FREELLMAPI_API_KEY
 
 litellm_settings:
-  # Drop Anthropic-only params (e.g. thinking, cache_control) that OpenAI-style
-  # backends reject.
+  # Drop Anthropic-only params that OpenAI-style backends reject.
   drop_params: true

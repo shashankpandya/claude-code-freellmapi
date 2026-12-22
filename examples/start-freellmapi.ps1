@@ -1,41 +1,19 @@
-# Start FreeLLMAPI server
-# FreeLLMAPI provides an OpenAI-compatible API endpoint that manages the provider pool
-
-# ============================================================================
-# IMPORTANT: FreeLLMAPI must be run from its own installation directory
-# ============================================================================
-# This script does NOT automatically install or run FreeLLMAPI
-# FreeLLMAPI is a separate Node.js application
-
-# If you haven't installed FreeLLMAPI yet:
-#   npm install -g freellmapi
-
-# To run this script correctly:
-# 1. Navigate to your FreeLLMAPI installation directory (or project root)
-# 2. Ensure you have a .fcc_env configuration file with provider settings
-# 3. Run this script from PowerShell
-
-# Example setup (if FreeLLMAPI is in C:\path\to\freellmapi):
-$freellmapi_dir = "C:\path\to\freellmapi"
-if (-not (Test-Path $freellmapi_dir)) {
-    Write-Host "ERROR: FreeLLMAPI directory not found at $freellmapi_dir"
-    Write-Host "Please update the path or install FreeLLMAPI first"
-    Write-Host "`nTo install FreeLLMAPI:"
-    Write-Host "  npm install -g freellmapi"
-    Exit 1
+# Start FreeLLMAPI (dashboard + API on http://localhost:3001).
+# First time? Install it first: see docs "Quickstart" (Docker one-liner, Docker Compose, or from source).
+# Set FREELLMAPI_DIR if you cloned it somewhere other than ~\freellmapi.
+$dir = if ($env:FREELLMAPI_DIR) { $env:FREELLMAPI_DIR } else { Join-Path $HOME "freellmapi" }
+if (-not (Test-Path $dir)) {
+    Write-Host "FreeLLMAPI not found at $dir" -ForegroundColor Red
+    Write-Host "Install: git clone https://github.com/tashfeenahmed/freellmapi.git $dir  (then follow the Quickstart)"
+    Write-Host "Or set `$env:FREELLMAPI_DIR to where you installed it."
+    exit 1
 }
-
-# Set environment variables for FreeLLMAPI
-$env:FCC_PORT = "8082"
-$env:FCC_DEBUG = "1"
-Write-Host "Starting FreeLLMAPI..."
-Write-Host "Port: $env:FCC_PORT"
-Write-Host "Debug: $env:FCC_DEBUG"
-
-# Start the FreeLLMAPI server
-# The --config flag points to your FreeLLMAPI configuration file
-# Update the path to match your .fcc_env location
-fcc-server --config .fcc_env
-
-Write-Host "FreeLLMAPI started on port 8082"
-Write-Host "Health check: curl http://localhost:8082/health"
+Set-Location $dir
+if ((Get-Command docker -ErrorAction SilentlyContinue) -and (Test-Path "docker-compose.yml")) {
+    Write-Host "Starting with Docker Compose..."
+    docker compose up -d
+    Write-Host "Dashboard + API: http://localhost:3001   Logs: docker compose logs -f freellmapi"
+} else {
+    Write-Host "Docker not available; starting from source (needs Node.js 20.18+ and a .env with ENCRYPTION_KEY)..."
+    npm run dev
+}

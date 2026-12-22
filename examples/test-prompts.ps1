@@ -1,30 +1,16 @@
-# Test Prompts Script
-# This script runs a series of test prompts to validate the setup
-
-# Wait for services to be ready
-Write-Host "Waiting for services to be ready..."
-Start-Sleep -Seconds 10
-
-# Test prompts
-$testPrompts = @(
-    "hello",
-    "Explain React hooks simply",
-    "Write a small Python Fibonacci script",
-    "Create a responsive navbar in React",
-    "Generate a multi-file project structure",
-    "Write a longer answer and stream it",
-    "Do a small reasoning comparison"
+# Sends each sample prompt through Claude Code in non-interactive mode (claude -p) and reports pass/fail.
+# Run after start-claude env is set, e.g.:  . .\examples\start-claude.ps1  (or set the env vars yourself)
+$prompts = @(
+    "Reply with exactly: pong",
+    "Explain React hooks in 3 bullet points.",
+    "Write a small Python Fibonacci function with a docstring.",
+    "Create a responsive navbar component in React."
 )
-
-# Run each test prompt
-foreach ($prompt in $testPrompts) {
-    Write-Host "Running test: $prompt"
-    # Note: Replace with the actual command to send a prompt to Claude Code
-    # This assumes you have a way to programmatically send prompts to Claude Code
-    # For now, we'll just simulate it
-    Start-Sleep -Seconds 2
-    Write-Host "Test completed: $prompt"
-    Write-Host ""
+$fail = 0
+foreach ($p in $prompts) {
+    Write-Host "`n> $p" -ForegroundColor Cyan
+    $out = claude -p $p 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($out)) { Write-Host "[FAIL]" -ForegroundColor Red; $fail++ }
+    else { Write-Host ($out.Trim() | Select-Object -First 1); Write-Host "[ OK ] ($($out.Length) chars)" -ForegroundColor Green }
 }
-
-Write-Host "All test prompts completed!"
+if ($fail) { Write-Host "`n$fail prompt(s) failed. Run .\scripts\doctor.ps1" -ForegroundColor Red; exit 1 }

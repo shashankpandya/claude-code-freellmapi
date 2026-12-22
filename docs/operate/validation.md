@@ -1,128 +1,40 @@
-# Validation Guide
+---
+description: Confirm Claude Code works end to end through FreeLLMAPI, with the doctor script and a short set of test prompts.
+---
 
-This guide provides instructions on how to validate that your setup is working correctly.
+# Validation
 
-## Test Prompts
+## 1. Run the doctor
 
-### 1. Basic Greeting
-- **Prompt:** "hello"\n- **Expected Response:** A friendly greeting from Claude Code
-- **Verification:**
-  - Should respond with a simple greeting like "Hello! How can I assist you today?"
-  - Should not contain errors or unexpected formatting
-- **Logs to Check:**
-  - FreeLLMAPI should show a successful request to /v1/chat/completions
-  - LiteLLM should show the request being translated and forwarded
+=== "Windows (PowerShell)"
 
-### 2. Simple Explanation
-- **Prompt:** "Explain React hooks simply"
-- **Expected Response:** A concise explanation of React hooks
-- **Verification:**
-  - Should explain hooks in simple terms without technical jargon
-  - Should cover at least useState, useEffect, and useContext
-  - Should be clear and easy to understand
-- **Logs to Check:**
-  - FreeLLMAPI should show the request being processed
-  - LiteLLM should show the request being translated
+    ```powershell
+    $env:FREELLMAPI_API_KEY = "freellmapi-your-unified-key"
+    .\scripts\doctor.ps1            # add -LiteLLM if you use the LiteLLM layer
+    ```
 
-### 3. Code Generation
-- **Prompt:** "Write a small Python Fibonacci script"
-- **Expected Response:** A working Python Fibonacci script
-- **Verification:**
-  - Should provide a complete, working script
-  - Should include comments explaining the code
-  - Should handle edge cases (like negative numbers)
-- **Logs to Check:**
-  - FreeLLMAPI should show the request being processed
-  - LiteLLM should show the request being translated
+=== "macOS / Linux"
 
-### 4. Frontend Component
-- **Prompt:** "Create a responsive navbar in React"
-- **Expected Response:** A React component for a responsive navbar
-- **Verification:**
-  - Should include complete component code
-  - Should include CSS for responsiveness
-  - Should handle mobile and desktop views
-- **Logs to Check:**
-  - FreeLLMAPI should show the request being processed
-  - LiteLLM should show the request being translated
+    ```bash
+    export FREELLMAPI_API_KEY=freellmapi-your-unified-key
+    ./scripts/doctor.sh             # LITELLM=1 ./scripts/doctor.sh with LiteLLM
+    ```
 
-### 5. Project Structure
-- **Prompt:** "Generate a multi-file project structure"
-- **Expected Response:** A project structure with multiple files
-- **Verification:**
-  - Should provide a clear directory structure
-  - Should include at least 3-5 files with appropriate content
-  - Should be logically organized
-- **Logs to Check:**
-  - FreeLLMAPI should show the request being processed
-  - LiteLLM should show the request being translated
+## 2. Try prompts in Claude Code
 
-### 6. Streaming Response
-- **Prompt:** "Write a longer answer and stream it"
-- **Expected Response:** A longer answer streamed in chunks
-- **Verification:**
-  - Should provide a complete answer
-  - Should show streaming behavior (content appears gradually)
-  - Should not contain errors or interruptions
-- **Logs to Check:**
-  - FreeLLMAPI should show streaming response
-  - LiteLLM should show streaming being handled
+| Prompt | What it proves | A good result |
+|---|---|---|
+| `hello` | Basic round trip and streaming | A short greeting, no error |
+| `Explain React hooks in 5 simple points` | Longer streamed answer | Five coherent points |
+| `Create a responsive React + Tailwind navbar with a dark mode toggle` | **Tool use** (Claude Code writes files) | Claude Code shows file writes, such as `Navbar.tsx` |
+| `Compare Next.js, Remix and Astro for a portfolio site` | Long reasoning output | Structured comparison |
 
-### 7. Reasoning Task
-- **Prompt:** "Do a small reasoning comparison"
-- **Expected Response:** A comparison of reasoning capabilities
-- **Verification:**
-  - Should provide a clear comparison between different approaches
-  - Should explain the reasoning behind the comparison
-  - Should be logical and well-structured
-- **Logs to Check:**
-  - FreeLLMAPI should show the request being processed
-  - LiteLLM should show the request being translated
+The tool-use prompt is the real test. If a model only prints code and never writes files, it has weak tool calling: see [Free models](../configuration/free-models.md#test-a-model-yourself).
 
-## Log Verification
+Non-interactive batch: `.\examples\test-prompts.ps1` runs prompts with `claude -p` and reports pass/fail.
 
-### FreeLLMAPI Logs
-- Check for successful request processing
-- Verify that requests are being forwarded to the correct provider
-- Look for any error messages or warnings
-- Check that the response format matches expectations
+## 3. See which model answered
 
-### LiteLLM Logs
-- Verify that requests are being properly translated
-- Check that parameters are being correctly filtered or transformed
-- Look for any translation errors or warnings
-- Verify that responses are being correctly formatted
+In the FreeLLMAPI dashboard, **Analytics** shows requests, success rate, tokens and latency per provider, and **Playground** lets you test a model directly. Via API, the `X-Routed-Via` response header names the provider and model.
 
-## Validation Script
-
-For automated validation, you can use the provided test-prompts.ps1 script:
-
-```powershell
-.\examples\test-prompts.ps1
-```
-
-This script runs through all the test prompts and provides a summary of results.
-
-## Success Indicators
-
-1. All test prompts receive appropriate responses without errors
-2. Logs show proper request processing and translation
-3. No unexpected behavior or errors in the services
-4. The test-prompts.ps1 script completes successfully without errors
-
-## Troubleshooting
-
-If validation fails:
-1. Check the logs for specific error messages
-2. Verify all services are running and accessible
-3. Ensure configuration files are properly set up
-4. Check network connectivity between services
-5. Refer to the [Troubleshooting Guide](../help/troubleshooting.md) for specific solutions
-
-## Next Steps
-
-After successful validation:
-1. Proceed with your development work
-2. Monitor performance and logs for any issues
-3. Regularly run validation tests to ensure stability
-4. Keep your components updated for security and performance improvements
+See [the showcase](../showcase.md) for what a working setup looks like.

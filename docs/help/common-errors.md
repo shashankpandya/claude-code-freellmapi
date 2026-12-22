@@ -1,111 +1,56 @@
-# Common Errors Navigation Guide
-
-This document serves as a centralized hub for finding solutions to common errors and issues encountered while working with Claude Code, FreeLLMAPI, and LiteLLM.
-
-## Quick Navigation
-
-### Error Categories
-
-- **Troubleshooting Guide**: General troubleshooting steps and solutions
-- **FAQ**: Frequently asked questions and answers
-- **Docs Troubleshooting**: Platform-specific troubleshooting guides
-
-## Resources
-
-### 1. Main Troubleshooting Guide
-
-See [TROUBLESHOOTING.md](troubleshooting.md) for:
-
-- UV version and installation issues
-- PATH conflicts and environment setup problems
-- Service-specific errors (FreeLLMAPI, LiteLLM, Claude Code)
-- Port conflicts and connectivity issues
-- API key and authentication problems
-- Proxy configuration issues
-- Model-specific errors
-
-### 2. Frequently Asked Questions
-
-See [FAQ.md](faq.md) for:
-
-- General setup questions
-- Configuration questions
-- Compatibility questions
-- Performance and optimization questions
-- Contributing and development questions
-
-### 3. Platform-Specific Troubleshooting
-
-See [docs/troubleshooting.md](troubleshooting.md) for:
-
-- Linux-specific issues
-- macOS-specific issues
-- Windows-specific issues
-
-## Error Search
-
-### Common Error Patterns
-
-**Installation and Setup Errors**
-
-- UV version mismatches
-- Missing dependencies
-- Environment variable issues
-- PORT conflicts
-
-**Configuration Errors**
-
-- Invalid YAML syntax
-- Incorrect model mappings
-- API key problems
-- Base URL misconfigurations
-
-**Runtime Errors**
-
-- Connection refused
-- Timeout errors
-- 404 errors
-- Authentication failures
-
-**Model Routing Errors**
-
-- Model not found
-- Unsupported parameters
-- Provider pool issues
-- Load balancing problems
-
-## How to Use This Guide
-
-1. **Identify your error**: Look for error messages or symptoms
-2. **Search by category**: Use the sections above to find relevant documentation
-3. **Read the appropriate guide**:
-   - For general errors → [TROUBLESHOOTING.md](troubleshooting.md)
-   - For setup questions → [FAQ.md](faq.md)
-   - For platform-specific issues → Platform docs
-4. **Follow the solutions**: Each guide provides step-by-step fixes
-5. **If unresolved**: Open an issue on GitHub with:
-   - Error message (exact)
-   - Steps to reproduce
-   - Environment details (OS, versions)
-   - Relevant logs
-
-## Related Documentation
-
-- [Architecture Guide](../concepts/architecture.md) - System design and components
-- [Configuration Guide](../configuration/index.md) - Detailed configuration instructions
-- [Model Routing Guide](../configuration/model-routing.md) - Model mapping and routing
-- [Validation Guide](../operate/validation.md) - Testing and validation procedures
-
-## Getting Help
-
-If you cannot find your error in these guides:
-
-1. Check the [FAQ](faq.md) for similar questions
-2. Search [GitHub Issues](https://github.com/shashankpandya/claude-code-freellmapi/issues)
-3. Open a new issue with detailed information
-4. Join our [Community](../project/community.md) for support
-
+---
+description: Fix common errors running Claude Code through FreeLLMAPI and LiteLLM. Look up the message you see, from startup refusals to 401, 404, 422 and 429.
 ---
 
-**Last Updated**: 2026
-**Version**: 1.0
+# Common errors
+
+Run `.\scripts\doctor.ps1` (or `./scripts/doctor.sh`) first. It usually points at the broken hop. Items marked **(upstream)** come from FreeLLMAPI's docs; the rest are general causes.
+
+## Claude Code won't start, or complains about credentials
+
+| You see | Cause | Fix |
+|---|---|---|
+| Refuses to start; conflicting credential | `ANTHROPIC_API_KEY` is set **(upstream)** | Unset it and use `ANTHROPIC_AUTH_TOKEN` (the `freellmapi-...` key). |
+| Auto mode "isn't eligible" notice | Anthropic's server-side review can't run on other models **(upstream)** | Set `CLAUDE_CODE_AUTO_MODE_SERVER=0`. |
+| Still asks you to log in to Anthropic | `ANTHROPIC_BASE_URL` not set in *this* shell | Set it in the same terminal you run `claude` from. |
+
+## Connection errors
+
+| You see | Cause | Fix |
+|---|---|---|
+| `ECONNREFUSED` / connection refused | FreeLLMAPI (or LiteLLM) isn't running, or wrong port | Default ports: FreeLLMAPI **3001**, LiteLLM **4000**. Check `docker compose ps`. Try `127.0.0.1` instead of `localhost`. |
+| 404 on `/v1/v1/...` | Base URL includes `/v1` **(upstream)** | Direct to FreeLLMAPI: use the server root, `http://localhost:3001`. |
+| 401 Unauthorized | Wrong or missing key | Copy the unified key from the dashboard's Keys page. Check for stray quotes or spaces. |
+| 404 model not found | Model alias doesn't exist | Direct: use a Claude-style name FreeLLMAPI lists (`/v1/models`). LiteLLM: add that name to `model_list`. |
+
+## Provider and quota errors
+
+| You see | Cause | Fix |
+|---|---|---|
+| 429 with `quota_exceeded` and `Retry-After` | All eligible keys hit a monthly cap **(upstream)** | Wait, raise the cap, or add more provider keys. |
+| Frequent 429/5xx from one provider | Free tier rate limit | Add keys for other providers and set the Fallback order. Check Analytics. |
+| 422 `no_vision_model` | You pasted an image and no vision model is enabled **(upstream)** | Enable a model with the Vision badge, or drop the image. |
+| HTTP 400 on a document | Base64 or URL document blocks are unsupported **(upstream)** | Paste the extracted text. |
+| "context length exceeded" | Backend model's window is too small for Claude Code's prompt | Pin a larger-context model: [Free models](../configuration/free-models.md). |
+| Model prints code but never edits files | Weak or missing tool calling | Run the [tool-call test](../configuration/free-models.md#test-a-model-yourself); choose another model. |
+
+## Install and startup
+
+| You see | Cause | Fix |
+|---|---|---|
+| Setup code prompt on first visit | Exposed bind, or `docker run` **(upstream)** | `docker compose logs freellmapi` shows `First-run setup code: ...`. |
+| Provider keys unreadable after restart | `ENCRYPTION_KEY` changed or lost **(upstream)** | Restore the original `.env`, or [rotate properly](../configuration/freellmapi.md#rotate-the-encryption-key). |
+| Windows blocks or deletes the desktop installer | Unsigned build **(upstream)** | [Windows warnings](../getting-started/windows.md#windows-security-warnings), or use Docker Compose. |
+| `docker compose` fails on Windows | Docker Desktop not running | Start Docker Desktop and wait until it says running. |
+| `npm run dev` fails installing `better-sqlite3` | Native build tools missing | Install Node 22.13+ (FreeLLMAPI can fall back to built-in `node:sqlite`) **(upstream)**, or use Docker. |
+| Port 3001 already in use | Another process | Change `PORT` in `.env` and the base URL, or stop the other process. |
+
+## LiteLLM layer only
+
+| You see | Fix |
+|---|---|
+| `litellm` not found | `pip install "litellm[proxy]"`; open a new terminal so PATH refreshes. |
+| LiteLLM can't reach FreeLLMAPI | `api_base` must be `http://127.0.0.1:3001/v1` (with `/v1`), and `FREELLMAPI_API_KEY` must be set where LiteLLM runs. |
+| Unsupported parameter errors | Keep `drop_params: true` under `litellm_settings`. |
+
+Still stuck? Open a [setup problem](https://github.com/shashankpandya/claude-code-freellmapi/issues/new?template=setup_problem.yml) with doctor output, or ask in [Discussions](https://github.com/shashankpandya/claude-code-freellmapi/discussions).

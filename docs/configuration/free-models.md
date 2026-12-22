@@ -49,18 +49,18 @@ Claude Code uses the three tiers for different jobs. A sensible mapping:
 | `claude-sonnet-*` | The main coding loop | A strong mid-size coding model. This tier takes most requests, so favour the one with the most generous daily quota. |
 | `claude-haiku-*` | Quick background tasks, summaries, titles | A small, fast model. Quota matters more than quality here. |
 
-Put the real model IDs into your [LiteLLM `model_list`](litellm.md) and see [Model routing](model-routing.md) for the mechanics. If one provider's quota runs out mid-session, FreeLLMAPI can fail over to another provider that has your key, so adding keys for several providers is the biggest reliability gain.
+Pin the models on the dashboard's Keys → Anthropic tab (or in your [LiteLLM `model_list`](litellm.md)). See [Model routing](model-routing.md). If one provider's quota runs out mid-session, FreeLLMAPI can fail over to another provider that has your key, so adding keys for several providers is the biggest reliability gain.
 
 ## Test a model yourself
 
-Run the [doctor script](../help/doctor.md) with the alias you want to check. It confirms the alias is listed and a plain `/v1/messages` call works. Then check tool calling, which is what usually breaks:
+Run the [doctor script](../help/doctor.md) first (use `-Model` to choose the alias). It confirms a plain `/v1/messages` call works. Then check tool calling, which is what usually breaks:
 
 ```bash
-curl -s http://localhost:4000/v1/messages \
+curl -s http://localhost:3001/v1/messages \
   -H "content-type: application/json" -H "anthropic-version: 2023-06-01" \
-  -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+  -H "x-api-key: $FREELLMAPI_API_KEY" \
   -d '{
-    "model": "claude-sonnet-4-0",
+    "model": "claude-sonnet-4-5",
     "max_tokens": 200,
     "tools": [{
       "name": "get_weather",
@@ -70,6 +70,8 @@ curl -s http://localhost:4000/v1/messages \
     "messages": [{"role":"user","content":"What is the weather in Paris? Use the tool."}]
   }'
 ```
+
+(Using LiteLLM? Send the same request to `http://localhost:4000/v1/messages` with a `model_name` from your config.) The `X-Routed-Via` response header shows which provider and model answered.
 
 A model that supports tools returns a content block with `"type": "tool_use"` and `"name": "get_weather"`. If you only get plain text, that model will not work well for Claude Code. Use it for the Haiku tier at most, or pick another.
 

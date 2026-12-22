@@ -1,5 +1,5 @@
-site_name: Claude Code + FreeLLMAPI + LiteLLM
-site_description: Run Claude Code on free LLM providers using LiteLLM and FreeLLMAPI. Setup guides, doctor script, model routing and troubleshooting.
+site_name: Claude Code + FreeLLMAPI
+site_description: Run Claude Code on free LLM providers with FreeLLMAPI. Verified setup guides for Windows, macOS and Linux, a doctor script, free model notes and troubleshooting.
 site_url: https://shashankpandya.github.io/claude-code-freellmapi/
 repo_url: https://github.com/shashankpandya/claude-code-freellmapi
 repo_name: shashankpandya/claude-code-freellmapi
@@ -31,6 +31,12 @@ theme:
 plugins:
   - search
   - tags
+  - redirects:
+      redirect_maps:
+        configuration/advanced.md: configuration/index.md
+        help/troubleshooting.md: help/common-errors.md
+        help/q-and-a.md: help/faq.md
+        concepts/assumptions.md: concepts/architecture.md
 
 markdown_extensions:
   - admonition
@@ -68,24 +74,20 @@ nav:
   - Configure:
       - Overview: configuration/index.md
       - FreeLLMAPI: configuration/freellmapi.md
-      - LiteLLM: configuration/litellm.md
+      - LiteLLM (optional): configuration/litellm.md
       - Claude Code: configuration/claude-code.md
       - Free models: configuration/free-models.md
       - Model routing: configuration/model-routing.md
-      - Advanced: configuration/advanced.md
   - Operate:
       - Validation: operate/validation.md
       - Maintenance: operate/maintenance.md
   - Help:
       - Doctor script: help/doctor.md
       - Common errors: help/common-errors.md
-      - Troubleshooting: help/troubleshooting.md
       - FAQ: help/faq.md
-      - Q&A: help/q-and-a.md
   - Concepts:
       - Architecture: concepts/architecture.md
       - Compatibility layer: concepts/compatibility-layer.md
-      - Assumptions: concepts/assumptions.md
       - Version reference: concepts/version-reference.md
   - More:
       - Examples: examples.md

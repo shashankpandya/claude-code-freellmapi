@@ -6,17 +6,17 @@ hide:
 
 # Run Claude Code on free LLMs
 
-Claude Code speaks the Anthropic API. Free gateways like FreeLLMAPI speak the OpenAI API. **LiteLLM sits in the middle** and translates, so you can use Claude Code without a paid Anthropic key.
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) stacks the free tiers of many LLM providers behind one local endpoint, and it speaks Anthropic's API too. **Claude Code connects to it directly.** LiteLLM is optional.
 
 ```text
-Claude Code --(Anthropic API)--> LiteLLM :4000 --(OpenAI API)--> FreeLLMAPI :8082 --> providers
+Claude Code --(Anthropic API)--> FreeLLMAPI :3001 --> free providers
 ```
 
 <div class="grid cards" markdown>
 
 - :material-rocket-launch: **[Quickstart](getting-started/quickstart.md)**
 
-    Running in about 10 minutes on Windows, macOS or Linux.
+    Running in about 10 minutes on Windows, macOS or Linux, no LiteLLM needed.
 
 - :material-stethoscope: **[Doctor script](help/doctor.md)**
 
@@ -34,13 +34,13 @@ Claude Code --(Anthropic API)--> LiteLLM :4000 --(OpenAI API)--> FreeLLMAPI :808
 
     Map Opus / Sonnet / Haiku to the backend models you want.
 
-- :material-cog: **[LiteLLM config](configuration/litellm.md)**
+- :material-cog: **[LiteLLM (optional)](configuration/litellm.md)**
 
-    A working `model_list` you can copy.
+    When it is worth adding, and a working config.
 
 - :material-help-circle: **[FAQ](help/faq.md)**
 
-    Is it free? Is it safe? What works and what does not?
+    Is it free? Is it Claude? Is it safe?
 
 </div>
 

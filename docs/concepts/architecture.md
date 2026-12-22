@@ -1,157 +1,38 @@
-# Architecture Guide
+---
+description: Architecture of running Claude Code on free LLMs. The direct FreeLLMAPI path and the optional LiteLLM path, and what each component does.
+---
 
-This document provides a detailed explanation of the architecture and how the components interact.
+# Architecture
 
-## Overview
-
-The architecture consists of four main components that work together to provide a seamless experience for Claude Code users:
-
-1. **Claude Code**: The user-facing application
-2. **LiteLLM**: The compatibility bridge
-3. **FreeLLMAPI**: The API gateway
-4. **Provider Pool**: The collection of models
-
-## Architecture Diagram
+## Direct (recommended)
 
 ```mermaid
-graph TD
-    A[Claude Code] -->|1. HTTP Request| B[LiteLLM]
-    B -->|2. Translated Request| C[FreeLLMAPI]
-    C -->|3. Forwarded Request| D[Provider Pool]
-    D -->|4. Response| C
-    C -->|5. Translated Response| B
-    B -->|6. Final Response| A
+graph LR
+    A[Claude Code] -->|Anthropic /v1/messages| B[FreeLLMAPI :3001]
+    B -->|OpenAI-style requests| C[Google]
+    B --> D[Groq]
+    B --> E[OpenRouter]
+    B --> F[Other free providers]
 ```
 
-## Detailed Component Descriptions
+- **Claude Code** speaks Anthropic's Messages API and expects a Claude-style model name.
+- **FreeLLMAPI** accepts that request on `/v1/messages`, translates it, picks a provider and model (router + fallback chain), and translates the reply back. It tracks per-key rate limits and fails over on 429/5xx. It also has a dashboard (keys, fallback order, analytics, playground).
 
-### 1. Claude Code
-
-**Role**: User-facing application that interacts with the user.
-
-**Functionality**:
-
-- Sends requests to LiteLLM
-- Receives and displays responses
-- Handles user interactions
-
-**Key Features**:
-
-- Model selection
-- Prompt input
-- Response display
-- Streaming support
-
-### 2. LiteLLM
-
-**Role**: Compatibility bridge between Claude Code and FreeLLMAPI.
-
-**Functionality**:
-
-- Translates Anthropic-style requests to OpenAI-style requests
-- Handles model mapping
-- Filters unsupported parameters
-- Forwards requests to FreeLLMAPI
-- Translates responses back to Anthropic format
-
-**Key Features**:
-
-- Model mapping configuration
-- Parameter filtering
-- Request/response translation
-- Multiple provider support
-
-### 3. FreeLLMAPI
-
-**Role**: API gateway that provides an OpenAI-style chat completions API.
-
-**Functionality**:
-
-- Receives requests from LiteLLM
-- Forwards requests to appropriate providers in the pool
-- Returns responses to LiteLLM
-- Handles provider health checks
-
-**Key Features**:
-
-- Provider pool management
-- Request routing
-- Health monitoring
-- Load balancing
-
-### 4. Provider Pool
-
-**Role**: Collection of local and remote models that can be used to fulfill requests.
-
-**Functionality**:
-
-- Processes requests from FreeLLMAPI
-- Returns responses to FreeLLMAPI
-- Handles model-specific operations
-
-**Key Features**:
-
-- Model hosting
-- Request processing
-- Response generation
-- Model-specific features
-
-## Request Flow
-
-1. **User Interaction**: User sends a request through Claude Code
-2. **Request Translation**: LiteLLM translates the request to OpenAI format
-3. **Request Forwarding**: FreeLLMAPI forwards the request to an appropriate provider
-4. **Request Processing**: The provider processes the request
-5. **Response Return**: The provider returns a response to FreeLLMAPI
-6. **Response Translation**: FreeLLMAPI translates the response back to OpenAI format
-7. **Response Return**: LiteLLM translates the response back to Anthropic format
-8. **User Display**: Claude Code displays the final response to the user
-
-## Data Flow
+## With LiteLLM (optional)
 
 ```mermaid
-sequenceDiagram
-    participant User
-    participant ClaudeCode
-    participant LiteLLM
-    participant FreeLLMAPI
-    participant Provider
-
-    User->>ClaudeCode: Send Request
-    ClaudeCode->>LiteLLM: HTTP Request (Anthropic format)
-    LiteLLM->>FreeLLMAPI: Translated Request (OpenAI format)
-    FreeLLMAPI->>Provider: Forwarded Request
-    Provider->>FreeLLMAPI: Response
-    FreeLLMAPI->>LiteLLM: Translated Response (OpenAI format)
-    LiteLLM->>ClaudeCode: Translated Response (Anthropic format)
-    ClaudeCode->>User: Display Response
+graph LR
+    A[Claude Code] -->|Anthropic /v1/messages| L[LiteLLM :4000]
+    L -->|OpenAI /v1/chat/completions| B[FreeLLMAPI :3001]
+    B --> P[Free providers]
 ```
 
-## Key Considerations
+LiteLLM translates Anthropic requests to OpenAI format and maps Claude names to backend models in a YAML file. It adds a process to run and a place for failures, in return for its budgets, logging and routing features. See [LiteLLM](../configuration/litellm.md).
 
-1. **Compatibility Layer**: The LiteLLM component is critical for handling the format translation between Anthropic and OpenAI.
-2. **Model Mapping**: Proper configuration of model mappings in LiteLLM is essential for correct operation.
-3. **Parameter Handling**: LiteLLM must properly filter or transform parameters that are not supported by the target provider.
-4. **Error Handling**: Each component should have robust error handling to manage issues that may arise during the request flow.
-5. **Performance**: The architecture should be designed with performance in mind, especially considering the additional network hops introduced by the compatibility layer.
+## Why a translation layer at all?
 
-## Configuration Requirements
+Claude Code only speaks Anthropic's API. Most free providers only speak OpenAI's chat-completions API. Something has to translate: FreeLLMAPI natively, or LiteLLM in front of it.
 
-1. **LiteLLM Configuration**:
-   - Model mappings
-   - Parameter filtering settings
-   - API endpoint configuration
+## What is not Claude
 
-2. **FreeLLMAPI Configuration**:
-   - Provider pool settings
-   - Health check intervals
-   - Load balancing strategy
-
-3. **Claude Code Configuration**:
-   - API endpoint configuration
-   - Model selection settings
-   - Streaming preferences
-
-For more details on configuration, see the [Configuration Guide](../configuration/index.md).
-
-For advanced model routing scenarios, see the [Advanced Configuration Guide](../configuration/advanced.md).
+Model names such as `claude-sonnet-4-5` are routing aliases. The model that answers is whichever backend you route to. See [Model routing](../configuration/model-routing.md).

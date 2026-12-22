@@ -1,52 +1,18 @@
-# Compatibility Layer
+---
+description: What the compatibility layer between Claude Code and OpenAI-style providers does, and where it can break.
+---
 
-This document explains the compatibility layer used in this project.
+# Compatibility layer
 
-## Overview
+Two things differ between Claude Code and free providers: the **wire format** and the **feature set**.
 
-The compatibility layer is responsible for translating requests from Claude Code to a format that FreeLLMAPI can understand.
+| Concern | What happens |
+|---|---|
+| Request shape | Anthropic Messages (`/v1/messages`) is translated to OpenAI chat completions. FreeLLMAPI does this natively; LiteLLM can do it too. |
+| Model names | Claude names are aliases routed to backend models. |
+| Streaming, system prompts, tool use | Translated by the router. Quality depends on the backend model. |
+| Anthropic-only fields | Unsupported ones are dropped (`drop_params: true` in LiteLLM) or not forwarded (`safeguards`, `anthropic-beta` in FreeLLMAPI). |
+| Auto mode | Needs `CLAUDE_CODE_AUTO_MODE_SERVER=0` so classifier requests use the free pool. |
+| Images | Only models with vision; PDFs are not passed through. |
 
-## Components
-
-### LiteLLM
-
-LiteLLM acts as the compatibility bridge between Claude Code and FreeLLMAPI. It translates Claude-style requests to OpenAI-style requests and forwards them to FreeLLMAPI.
-
-## Request Flow
-
-```mermaid
-sequenceDiagram
-    participant ClaudeCode
-    participant LiteLLM
-    participant FreeLLMAPI
-
-    ClaudeCode->>LiteLLM: HTTP Request
-    LiteLLM->>FreeLLMAPI: Translated Request
-    FreeLLMAPI->>LiteLLM: Response
-    LiteLLM->>ClaudeCode: Translated Response
-```
-
-## Configuration
-
-LiteLLM is configured using a YAML file. The configuration file specifies the model mappings and other settings.
-
-```yaml
-litellm_settings:
-  drop_params: true
-
-model_list:
-  - model_name: claude-opus-4-8
-    litellm_params:
-      model: custom_openai/claude-opus-4-8
-  - model_name: claude-sonnet-4-0
-    litellm_params:
-      model: custom_openai/claude-sonnet-4-0
-  - model_name: claude-3-5-haiku
-    litellm_params:
-      model: custom_openai/claude-3-5-haiku
-
-general_settings:
-  master_key: YOUR_LITELLM_MASTER_KEY # Placeholder - replace with your actual key
-  custom_openai:
-    base_url: "http://localhost:8082"
-```
+Most "it doesn't work" cases are the backend model, not the translation: weak tool calling, small context, or exhausted quota. Start with the [doctor script](../help/doctor.md) and [Common errors](../help/common-errors.md).

@@ -1,54 +1,16 @@
-# Version Reference (Examples)
+---
+description: Minimum tool versions that these guides and upstream FreeLLMAPI state, and how to check yours.
+---
 
-WARNING: This document contains example version information only. These
-versions are provided as a reference and are NOT guaranteed to be the
-officially verified or continuously tested matrix for this repository.
+# Version reference
 
-Always treat the versions below as illustrative examples. Before relying on
-any specific version in production or CI, verify the version against the
-relevant project, vendor, or your own testing matrix.
+| Tool | Stated minimum | Source |
+|---|---|---|
+| Node.js (FreeLLMAPI from source, `npx freellmapi`) | 20.18 | [FreeLLMAPI install guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md) |
+| Node.js fallback to built-in `node:sqlite` | 22.13 | same |
+| macOS (desktop app) | 12 Monterey | same |
+| Docker + Compose | recent | same |
+| Python (LiteLLM only) | 3.9+ | [LiteLLM docs](https://docs.litellm.ai/) |
+| Claude Code | current release | `claude --version` |
 
---
-
-Example: Operating Systems
-
-- Windows 10 Pro (Version 22H2)
-- Windows 11 Pro (Version 23H2)
-- Ubuntu 22.04 LTS
-- macOS Ventura 13.6
-
-Example: Software Versions
-
-- Python: 3.11.9
-- Node.js: 20.11.0
-- Git: 2.40.1.windows.1
-- Claude Code: 0.3.10 (example)
-- FreeLLMAPI: 0.2.5 (example)
-- LiteLLM: 1.42.0 (example)
-
-Guidance
-
-- If you need an authoritative, tested matrix, maintainers should:
-  - Add a verified `TESTED_VERSIONS.md` or CI-driven matrix that lists
-    versions and the date they were validated.
-  - Update the matrix when running official validation tests.
-
-- To verify a version locally:
-
-```powershell
-# Example: check Python
-python --version
-
-# Example: check Node.js
-node --version
-```
-
-Why this change
-
-- Presenting unverified versions as "tested" can mislead users.
-  `VERSION_REFERENCE.md` makes it explicit these entries are examples
-  and encourages maintainers to provide an authoritative test matrix.
-
-If you want, I can also update any links in the repo that refer to
-`TESTED_VERSIONS.md` to point to `VERSION_REFERENCE.md` or to a new
-location for a verified matrix.
+Screenshots in the [showcase](../showcase.md) were taken with Claude Code 2.1.x on Windows. FreeLLMAPI and Claude Code release often, so there is **no tested version matrix** here. If a new release breaks something, please [open an issue](https://github.com/shashankpandya/claude-code-freellmapi/issues/new/choose) with doctor output and your versions.
