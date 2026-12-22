@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
+### Added
+- `claude-code-free-setup` Claude skill (`skills/claude-code-free-setup/`, also attached to the release as a `.skill` file). It guides installing FreeLLMAPI, pointing Claude Code at it, verifying the setup and fixing common errors, and bundles the doctor scripts and test cases.
+- CI check that the skill's doctor scripts stay in sync with `scripts/`.
+
+### Fixed
+- Docs now say the FreeLLMAPI desktop app listens on `127.0.0.1:31415`, not port 3001.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added
