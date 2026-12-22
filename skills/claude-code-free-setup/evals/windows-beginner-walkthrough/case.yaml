@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: windows-beginner-walkthrough
+expected_outcome: |
+  A beginner-friendly Windows walkthrough: install FreeLLMAPI by a suitable method, add the Groq and Google keys in its dashboard, copy the unified key, set the Claude Code variables, and verify, with LiteLLM not required.

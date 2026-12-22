@@ -18,7 +18,7 @@ FreeLLMAPI ([upstream repo](https://github.com/tashfeenahmed/freellmapi)) is a l
 | From source | `npm install` then `npm run dev` | Node.js 20.18+ |
 | Desktop app | [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest), Microsoft Store on Windows | none |
 
-Default port is **3001**. Docker and production builds serve the dashboard on the same port. `npm run dev` serves it on **5173**.
+Default port is **3001**. Docker and production builds serve the dashboard on the same port. `npm run dev` serves it on **5173**. The **desktop app** listens on **`127.0.0.1:31415`** instead; open its dashboard from the tray icon, and use that address wherever these docs say `localhost:3001`.
 
 ## First run
 

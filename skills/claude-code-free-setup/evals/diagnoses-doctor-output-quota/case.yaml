@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diagnoses-doctor-output-quota
+expected_outcome: |
+  Recognizes the 429 as provider rate or quota exhaustion rather than a setup error, recommends adding more provider keys and fallback, and identifies printing code without editing as weak tool calling with a way to test or change model.

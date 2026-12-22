@@ -12,7 +12,7 @@ Follow the [Quickstart](quickstart.md) with the PowerShell tabs. This page adds 
 |---|---|
 | **Docker Compose** | Recommended. Commands in the Quickstart. Needs Docker Desktop. |
 | **From source** | Needs Node.js 20.18+. See below. |
-| **Desktop app** | [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F) (signed), or an installer/zip from [GitHub Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest). |
+| **Desktop app** | Listens on **`http://127.0.0.1:31415`**, not 3001. Open its dashboard from the tray icon and use that address as `ANTHROPIC_BASE_URL`. [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F) (signed), or an installer/zip from [GitHub Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest). |
 | Docker one-liner | Works only from WSL or another bash shell, not plain PowerShell. |
 
 ## From source {#from-source}

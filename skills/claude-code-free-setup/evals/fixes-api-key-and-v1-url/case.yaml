@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fixes-api-key-and-v1-url
+expected_outcome: |
+  Explains the base URL must be the server root without /v1, the key belongs in ANTHROPIC_AUTH_TOKEN with ANTHROPIC_API_KEY unset, suggests CLAUDE_CODE_AUTO_MODE_SERVER=0, and advises regenerating the key that was pasted in chat.

@@ -75,6 +75,16 @@ jobs:
           }
           if ($bad) { exit 1 }
 
+      - name: Skill stays in sync with repo scripts
+        shell: bash
+        run: |
+          for f in doctor.sh doctor.ps1; do
+            diff <(tr -d '\r' < scripts/$f) <(tr -d '\r' < skills/claude-code-free-setup/scripts/$f) \
+              || { echo "skills/claude-code-free-setup/scripts/$f differs from scripts/$f"; exit 1; }
+          done
+          test -f skills/claude-code-free-setup/SKILL.md
+          head -4 skills/claude-code-free-setup/SKILL.md | grep -q '^name: claude-code-free-setup$'
+
       - name: Build docs site (fails on broken links or nav)
         shell: bash
         run: |
