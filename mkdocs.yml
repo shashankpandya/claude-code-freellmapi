@@ -70,6 +70,7 @@ nav:
       - FreeLLMAPI: configuration/freellmapi.md
       - LiteLLM: configuration/litellm.md
       - Claude Code: configuration/claude-code.md
+      - Free models: configuration/free-models.md
       - Model routing: configuration/model-routing.md
       - Advanced: configuration/advanced.md
   - Operate:

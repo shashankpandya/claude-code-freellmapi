@@ -1,0 +1,35 @@
+name: Model report
+description: Report how a free model behaves with Claude Code (adds to the community-tested table)
+labels: [model-report]
+body:
+  - type: markdown
+    attributes:
+      value: "Only report models you actually ran. Do not paste API keys."
+  - type: input
+    id: model
+    attributes: { label: Model as routed, description: "e.g. the backend model id in your LiteLLM model_list" }
+    validations: { required: true }
+  - type: input
+    id: provider
+    attributes: { label: Provider }
+    validations: { required: true }
+  - type: dropdown
+    id: tools
+    attributes:
+      label: Tool calling (the curl test on the Free models page)
+      options: [Returns tool_use correctly, Plain text only, Errors]
+    validations: { required: true }
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Worked well enough for
+      multiple: true
+      options: [opus tier, sonnet tier, haiku tier, none]
+    validations: { required: true }
+  - type: input
+    id: date
+    attributes: { label: Date tested }
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: Notes, description: "Context size problems, rate limits hit, quirks" }

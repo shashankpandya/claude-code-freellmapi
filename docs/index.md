@@ -26,6 +26,10 @@ Claude Code --(Anthropic API)--> LiteLLM :4000 --(OpenAI API)--> FreeLLMAPI :808
 
     Search the error message you are seeing.
 
+- :material-table: **[Free models](configuration/free-models.md)**
+
+    Which providers and models work, limits, and a tool-calling test.
+
 - :material-swap-horizontal: **[Model routing](configuration/model-routing.md)**
 
     Map Opus / Sonnet / Haiku to the backend models you want.

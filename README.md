@@ -49,6 +49,7 @@ The doctor tests every hop (CLI, FreeLLMAPI, LiteLLM, model name, a real `/v1/me
 | Get running in about 10 minutes | [Quickstart](docs/getting-started/quickstart.md) |
 | Fix an error | [Common errors](docs/help/common-errors.md), [Troubleshooting](docs/help/troubleshooting.md) |
 | Copy a working LiteLLM config | [examples/litellm-config.yaml](examples/litellm-config.yaml) |
+| Pick free models and check limits | [Free models](docs/configuration/free-models.md) |
 | Map Opus/Sonnet/Haiku to backend models | [Model routing](docs/configuration/model-routing.md) |
 | Understand how it fits together | [Architecture](docs/concepts/architecture.md) |
 | See what a working setup looks like | [Setup showcase](docs/showcase.md) |
