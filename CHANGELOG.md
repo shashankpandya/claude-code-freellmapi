@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-31
+
 ### Added
 - Common errors and the `claude-code-free-setup` skill: fix for Windows 11 localhost connections that hang when BBR2 is on.
 
