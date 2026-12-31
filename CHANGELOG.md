@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Common errors: fix for Windows 11 localhost connections that hang when BBR2 is on.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

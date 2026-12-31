@@ -19,9 +19,31 @@ Run `.\scripts\doctor.ps1` (or `./scripts/doctor.sh`) first. It usually points a
 | You see | Cause | Fix |
 |---|---|---|
 | `ECONNREFUSED` / connection refused | FreeLLMAPI (or LiteLLM) isn't running, or wrong port | Default ports: FreeLLMAPI **3001**, LiteLLM **4000**. Check `docker compose ps`. Try `127.0.0.1` instead of `localhost`. |
+| Windows 11: requests hang or stop after the first word, though FreeLLMAPI is running | BBR2 network setting combined with large loopback MTU **(upstream)** | [Turn off the large loopback MTU](#windows-11-localhost-hangs-with-bbr2). |
 | 404 on `/v1/v1/...` | Base URL includes `/v1` **(upstream)** | Direct to FreeLLMAPI: use the server root, `http://localhost:3001`. |
 | 401 Unauthorized | Wrong or missing key | Copy the unified key from the dashboard's Keys page. Check for stray quotes or spaces. |
 | 404 model not found | Model alias doesn't exist | Direct: use a Claude-style name FreeLLMAPI lists (`/v1/models`). LiteLLM: add that name to `model_list`. |
+
+### Windows 11: localhost hangs with BBR2
+
+Some "network optimiser" tools turn on the BBR2 congestion provider. On Windows 11 (build 26100 and similar), BBR2 together with the large loopback MTU, which is on by default, makes connections to `localhost` and `127.0.0.1` stall. This affects every program that uses localhost. In FreeLLMAPI desktop versions before 0.16.90, the dashboard can also stay black. **(upstream)**
+
+Check your settings in PowerShell:
+
+```powershell
+Get-NetTCPSetting | Format-Table SettingName, CongestionProvider -AutoSize
+netsh int ipv4 show global
+netsh int ipv6 show global
+```
+
+If you see `BBR2` in the first list and `Loopback Large Mtu : enabled`, open PowerShell **as administrator** and run:
+
+```powershell
+netsh int ipv4 set global loopbacklargemtu=disabled
+netsh int ipv6 set global loopbacklargemtu=disabled
+```
+
+It works at once, without a restart. The setting applies to the whole computer but only affects traffic inside it. To undo it, run the same two commands with `enabled`. See [FreeLLMAPI's troubleshooting guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/troubleshooting/01-common-issues.md) for more detail.
 
 ## Provider and quota errors
 
