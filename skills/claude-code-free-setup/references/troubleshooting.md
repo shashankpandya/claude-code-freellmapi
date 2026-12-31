@@ -25,9 +25,31 @@ Start from the first failing line of the doctor output; later failures are often
 | You see | Cause | Fix |
 |---|---|---|
 | `ECONNREFUSED` | Service not running or wrong port | FreeLLMAPI 3001 (**desktop app: 127.0.0.1:31415**), LiteLLM 4000 |
+| Windows 11: requests hang or stop after the first word, though FreeLLMAPI is running | BBR2 network setting plus large loopback MTU (upstream) | See "Windows 11: localhost hangs with BBR2" below |
 | 404 on `/v1/v1/...` | Base URL ends in `/v1` (upstream) | Use `http://localhost:3001` for Claude Code. (LiteLLM's `api_base` *does* include `/v1`.) |
 | 401 | Wrong or stray-quoted key | Re-copy from the Keys page |
 | 404 model not found | Alias not known | Direct: use a Claude-style name FreeLLMAPI lists (`/v1/models`). LiteLLM: add it to `model_list` |
+
+### Windows 11: localhost hangs with BBR2
+
+Some "network optimiser" tools turn on the BBR2 congestion provider. On Windows 11 (build 26100 and similar), BBR2 plus the large loopback MTU (on by default) stalls connections to `localhost` and `127.0.0.1` for every program. In FreeLLMAPI desktop versions before 0.16.90 the dashboard can also stay black (upstream).
+
+Confirm it before changing anything:
+
+```powershell
+Get-NetTCPSetting | Format-Table SettingName, CongestionProvider -AutoSize
+netsh int ipv4 show global
+netsh int ipv6 show global
+```
+
+Only if the first list shows `BBR2` and the others show `Loopback Large Mtu : enabled`, have the user run this in PowerShell as administrator:
+
+```powershell
+netsh int ipv4 set global loopbacklargemtu=disabled
+netsh int ipv6 set global loopbacklargemtu=disabled
+```
+
+It works at once, without a restart. Tell the user first that this is a computer-wide setting (it only affects traffic inside the computer), and that the same commands with `enabled` undo it. Details: https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/troubleshooting/01-common-issues.md
 
 ## Providers and quota
 
